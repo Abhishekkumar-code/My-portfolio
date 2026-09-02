@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './LikeButton.scss'
 import { AiFillHeart } from 'react-icons/ai'
-const API = 'http://localhost:3000/api/likes'
+const API = 'https://my-portfolio-3kru.onrender.com/api/likes'
 
 const formatCount = (n) => {
   if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M'

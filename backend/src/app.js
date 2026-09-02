@@ -29,6 +29,10 @@ app.post('/api/likes', async (req, res) => {
   res.json({ count: data.count })
 })
 
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok", timestamp: new Date().toISOString() })
+})
+
 app.use(cors({
   origin: 'https://my-portfolio-3kru.onrender.com',
   methods: ['GET', 'POST']

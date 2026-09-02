@@ -52,11 +52,14 @@ Currently learning more advanced concepts 😎
     description: 'My projects',
     fn: () => `
 Projects:
-
-1. Email Spam Classifier 📧
-2. Weather App for my College 🌦️
+1.EduSecureAi - A Offline teacher
+2.  QR Based-Entry/Exit System
+3. Email Spam Classifier 📧
+4. Weather App for my College 🌦️
 3. Portfolio Website 💼
 4. Real-Time Chat App (Group Chats & Gaming Rooms) 💬🎮
+5
+
 
 Type 'contact' to connect with me!
     `
@@ -66,8 +69,8 @@ Type 'contact' to connect with me!
     description: 'Contact info',
     fn: () => `
 📧 Email: abhi060807@gmail.com
-💼 LinkedIn: (add link)
-🐙 GitHub: github.com/abhishek
+💼 Mobile No: 6283441881
+
 
 Let's connect! 🚀
     `
