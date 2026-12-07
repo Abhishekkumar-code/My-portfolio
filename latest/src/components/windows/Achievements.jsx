@@ -1,75 +1,100 @@
-import React, { useState, useRef } from 'react'
+import React, { useState } from 'react'
 import Windowmac from './Windowmac'
 import './achievements.scss'
-import { FaTrophy, FaMedal, FaAward, FaCertificate, FaPlus, FaTimes, FaExpandAlt } from 'react-icons/fa'
-
-const INITIAL_ACHIEVEMENTS = [
+import { FaTrophy, FaMedal, FaAward, FaTimes, FaExpandAlt, FaCheckCircle } from 'react-icons/fa'
+import hacathon from "../../assets/hackathon.jpeg"
+import appejay from "../../assets/appejay.jpeg"
+import bright from "../../assets/Bright.jpeg"
+import image from "../../assets/image.png"
+import nasscom from "../../assets/nasscom.png"
+const ACHIEVEMENTS = [
   {
     id: 'hackathon',
+    category: 'Competitions',
     title: 'Hackathon Winner',
     org: 'Inter-College Hackathon',
-    year: '2025',
+    year: '2026',
     badge: '1st Place',
-    description: 'Built an AI-powered full-stack solution under tight deadlines and secured a winning position.',
-    image: '/certificates/hackathon.jpg',
+    description:
+      'Designed and built an AI-powered full-stack solution under strict time constraints, winning top honors for technical execution and real-world impact.',
+    highlights: ['Generative AI', 'Full-Stack MERN', 'Live Pitch'],
+    image: hacathon,
+    type: 'Tablet'
+  },
+   {
+    id: 'Appejay',
+    category: 'Competitions',
+    title: 'Tech Competition Winner',
+    org: 'Appejay College',
+    year: '2025',
+    badge: 'Winner',
+    description:
+      'Secured winning position at Khalsa College technical competition for engineering and presenting an innovative, scalable software application.',
+    highlights: ['Problem Solving', 'System Design', 'Presentation'],
+    image: appejay,
+    type: 'trophy'
+  },
+   {
+    id: 'CT',
+    category: 'Competitions',
+    title: 'Tech Competition Winner',
+    org: 'BrightXR',
+    year: '2026',
+    badge: 'Winner',
+    description:
+      'Secured winning position at Khalsa College technical competition for engineering and presenting an innovative, scalable software application.',
+    highlights: ['Problem Solving', 'System Design', 'Presentation'],
+    image: bright,
     type: 'trophy'
   },
   {
-    id: 'khalsa',
-    title: 'Tech Competition Winner — Khalsa College',
-    org: 'Khalsa College',
-    year: '2025',
-    badge: 'Winner',
-    description: 'Won the technical competition at Khalsa College for building and presenting an innovative software project.',
-    image: '/certificates/khalsa-college.jpg',
-    type: 'medal'
+    id: 'internship-cert',
+    category: 'Experience',
+    title: 'Software Development Internship',
+    org: 'Redsky Advance Solutions Pvt. Ltd.',
+    year: 'July - Aug 2025',
+    badge: 'Completed',
+    description:
+      'Built 10+ responsive React.js interfaces, integrated 5+ RESTful APIs with Node.js/Express.js, and reduced user-reported UI errors by 40%.',
+    highlights: ['React.js', 'Node.js', 'REST APIs'],
+    image: image,
+    type: 'award'
   },
   {
-    id: 'internship-cert',
-    title: 'Software Development Internship Certificate',
-    org: 'Redsky Advance Solutions Pvt. Ltd.',
-    year: '2025',
+    id: 'nasscom',
+    category: 'All',
+    title: 'Future Skill Prime',
+    org: 'Nasscom',
+    year: '2026',
     badge: 'Completed',
-    description: 'Completed Full-Stack / Frontend internship in Mohali, building 10+ responsive pages and integrating 5+ REST APIs.',
-    image: '/certificates/internship.jpg',
+    description:
+      'Learning Generative AI and Adobe Creativity',
+    highlights: ["Javascript"],
+    image: nasscom,
     type: 'award'
   }
 ]
 
+const CATEGORIES = ['All', 'Competitions', 'Experience']
+
 const Achievements = ({ windowname, windowstate, setwindowstate, zIndex, onFocus, minimized, onMinimize }) => {
-  const [items, setItems] = useState(INITIAL_ACHIEVEMENTS)
+  const [activeCategory, setActiveCategory] = useState('All')
   const [failedImages, setFailedImages] = useState({})
   const [previewItem, setPreviewItem] = useState(null)
-  const fileInputRef = useRef(null)
 
   const handleImageError = (id) => {
     setFailedImages((prev) => ({ ...prev, [id]: true }))
   }
 
-  const handleUploadCertificate = (e) => {
-    const files = Array.from(e.target.files || [])
-    if (files.length === 0) return
-
-    const newEntries = files.map((file, idx) => ({
-      id: `uploaded-${Date.now()}-${idx}`,
-      title: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
-      org: 'Certificate',
-      year: new Date().getFullYear().toString(),
-      badge: 'Verified',
-      description: 'Uploaded certificate preview.',
-      image: URL.createObjectURL(file),
-      type: 'cert'
-    }))
-
-    setItems((prev) => [...newEntries, ...prev])
-    e.target.value = ''
-  }
+  const filtered =
+    activeCategory === 'All'
+      ? ACHIEVEMENTS
+      : ACHIEVEMENTS.filter((item) => item.category === activeCategory)
 
   const renderIcon = (type) => {
     if (type === 'trophy') return <FaTrophy color="#fbbf24" />
     if (type === 'medal') return <FaMedal color="#f97316" />
-    if (type === 'award') return <FaAward color="#a78bfa" />
-    return <FaCertificate color="#38bdf8" />
+    return <FaAward color="#a78bfa" />
   }
 
   return (
@@ -77,7 +102,7 @@ const Achievements = ({ windowname, windowstate, setwindowstate, zIndex, onFocus
       windowname={windowname}
       title="Achievements & Certificates"
       icon={<FaTrophy />}
-      width="min(50rem, 92vw)"
+      width="min(52rem, 92vw)"
       height="min(36rem, 82vh)"
       windowstate={windowstate}
       setwindowstate={setwindowstate}
@@ -89,31 +114,31 @@ const Achievements = ({ windowname, windowstate, setwindowstate, zIndex, onFocus
       <div className="achievements-window">
         <div className="achievements-header">
           <div>
-            <h2>Achievements &amp; Certificates</h2>
-            <p>Hackathon wins, Khalsa College award, and verified certificates.</p>
+            <h2>Achievements &amp; Credentials</h2>
+            <p>Verified competition wins, awards, and industry experience.</p>
           </div>
-          <button
-            type="button"
-            className="add-cert-btn"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <FaPlus size={12} /> Add Certificate Image
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            hidden
-            onChange={handleUploadCertificate}
-          />
+
+          <div className="filter-tabs" role="tablist" aria-label="Filter achievements">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === cat}
+                className={`filter-tab ${activeCategory === cat ? 'active' : ''}`}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="achievements-grid">
-          {items.map((item) => {
+          {filtered.map((item) => {
             const hasImage = item.image && !failedImages[item.id]
             return (
-              <div key={item.id} className="achievement-card">
+              <article key={item.id} className="achievement-card">
                 <div
                   className="cert-media"
                   onClick={() => hasImage && setPreviewItem(item)}
@@ -127,18 +152,20 @@ const Achievements = ({ windowname, windowstate, setwindowstate, zIndex, onFocus
                         alt={item.title}
                         onError={() => handleImageError(item.id)}
                       />
-                      <span className="expand-hint">
+                      <span className="expand-hint" title="View certificate">
                         <FaExpandAlt size={12} />
                       </span>
                     </>
                   ) : (
                     <div className="cert-placeholder">
                       <span className="placeholder-icon">{renderIcon(item.type)}</span>
-                      <span className="placeholder-text">Certificate Image</span>
-                      <code>public{item.image}</code>
+                      <span className="placeholder-title">{item.org}</span>
+                      <span className="placeholder-sub">Certificate Ready</span>
                     </div>
                   )}
-                  <span className="badge-pill">{item.badge}</span>
+                  <span className="badge-pill">
+                    <FaCheckCircle size={10} /> {item.badge}
+                  </span>
                 </div>
 
                 <div className="cert-body">
@@ -150,8 +177,15 @@ const Achievements = ({ windowname, windowstate, setwindowstate, zIndex, onFocus
                     {item.org} · {item.year}
                   </p>
                   <p className="cert-desc">{item.description}</p>
+                  <div className="cert-tags">
+                    {item.highlights.map((tag) => (
+                      <span key={tag} className="cert-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </article>
             )
           })}
         </div>

@@ -40,10 +40,10 @@ const ACCENT_COLORS = [
 ]
 
 const WIFI_NETWORKS = [
-  { name: 'Home-5G', signal: 'Strong' },
-  { name: 'Campus-WiFi', signal: 'Good' },
-  { name: 'Office-Guest', signal: 'Fair' },
-  { name: 'Cafe_Free', signal: 'Open' }
+  { name: 'Abhishek Kumar 5G', signal: 'Strong' },
+  { name: 'Abhishek Kumar', signal: 'Strong' },
+  { name: 'Abhishek Studio Wi-Fi', signal: 'Good' },
+  { name: 'Campus-WiFi', signal: 'Fair' }
 ]
 
 const Settings = ({
@@ -63,7 +63,7 @@ const Settings = ({
 }) => {
   const [activeTab, setActiveTab] = useState('wallpaper')
   const [wifiOn, setWifiOn] = useState(true)
-  const [connectedWifi, setConnectedWifi] = useState('Home-5G')
+  const [connectedWifi, setConnectedWifi] = useState('Abhishek Kumar 5G')
 
   const sidebarItems = [
     { id: 'wifi', label: 'Wi-Fi', icon: <FaWifi />, color: '#3b82f6' },
@@ -254,6 +254,8 @@ const Settings = ({
                 <p><strong>Owner:</strong> Abhishek Kumar</p>
                 <p><strong>Role:</strong> Full-Stack Developer | Generative AI Engineer</p>
                 <p><strong>Education:</strong> B.Tech CSE (AI &amp; DS) · CGPA 8.82/10</p>
+                <p><strong>Display:</strong> {window.innerWidth} × {window.innerHeight} · Brightness {brightness}%</p>
+                <p><strong>Network:</strong> {navigator.onLine ? 'Online' : 'Offline'}</p>
                 <p><strong>OS:</strong> AbhishekOS 2.0 (macOS-Inspired)</p>
               </div>
             </div>

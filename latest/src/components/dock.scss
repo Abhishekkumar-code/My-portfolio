@@ -85,8 +85,20 @@
     background: linear-gradient(to bottom, rgb(255, 65, 78), rgb(255, 25, 40));
   }
 
+  .home {
+    background: linear-gradient(to bottom, #38bdf8, #0284c7);
+  }
+
   .skills {
     background: linear-gradient(to bottom, #8b5cf6, #6d28d9);
+  }
+
+  .achievements {
+    background: linear-gradient(to bottom, #fbbf24, #d97706);
+  }
+
+  .settings {
+    background: linear-gradient(to bottom, #64748b, #334155);
   }
 
   .calender,

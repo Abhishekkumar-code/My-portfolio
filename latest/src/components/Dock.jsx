@@ -1,15 +1,36 @@
 import React from 'react'
-import { FaLaptopCode, FaEnvelope } from 'react-icons/fa'
+import { FaHome, FaLaptopCode, FaTrophy, FaEnvelope, FaCog } from 'react-icons/fa'
 import "./dock.scss"
 
 const Dock = ({ windowstate, openWindow }) => {
   const dockItems = [
+    {
+      id: 'home',
+      label: 'Home',
+      className: 'icon home',
+      content: <FaHome size={20} color="#ffffff" />,
+      onClick: () => openWindow('home')
+    },
     {
       id: 'github',
       label: 'GitHub',
       className: 'icon github',
       content: <img src="/doc-icons/github.svg" alt="GitHub" />,
       onClick: () => openWindow('github')
+    },
+    {
+      id: 'skills',
+      label: 'Skills',
+      className: 'icon skills',
+      content: <FaLaptopCode size={21} color="#ffffff" />,
+      onClick: () => openWindow('skills')
+    },
+    {
+      id: 'achievements',
+      label: 'Achievements',
+      className: 'icon achievements',
+      content: <FaTrophy size={20} color="#ffffff" />,
+      onClick: () => openWindow('achievements')
     },
     {
       id: 'note',
@@ -26,20 +47,6 @@ const Dock = ({ windowstate, openWindow }) => {
       onClick: () => openWindow('resume')
     },
     {
-      id: 'skills',
-      label: 'Skills',
-      className: 'icon skills',
-      content: <FaLaptopCode size={22} color="#ffffff" />,
-      onClick: () => openWindow('skills')
-    },
-    {
-      id: 'calender',
-      label: 'Calendar',
-      className: 'icon calender',
-      content: <img src="/doc-icons/calender.svg" alt="Calendar" />,
-      onClick: () => window.open("https://calendar.google.com/", "_blank", "noopener,noreferrer")
-    },
-    {
       id: 'spotify',
       label: 'Spotify',
       className: 'icon spotify',
@@ -50,7 +57,7 @@ const Dock = ({ windowstate, openWindow }) => {
       id: 'contact',
       label: 'Contact',
       className: 'icon mail',
-      content: <FaEnvelope size={20} color="#ffffff" />,
+      content: <FaEnvelope size={19} color="#ffffff" />,
       onClick: () => openWindow('contact')
     },
     {
@@ -66,6 +73,13 @@ const Dock = ({ windowstate, openWindow }) => {
       className: 'icon cli',
       content: <img src="/doc-icons/cli.svg" alt="Terminal" />,
       onClick: () => openWindow('terminal')
+    },
+    {
+      id: 'settings',
+      label: 'Settings',
+      className: 'icon settings',
+      content: <FaCog size={20} color="#ffffff" />,
+      onClick: () => openWindow('settings')
     }
   ]
 

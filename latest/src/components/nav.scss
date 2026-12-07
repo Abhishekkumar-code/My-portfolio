@@ -55,6 +55,16 @@ nav {
     opacity: 0.9;
   }
 
+  .nav-battery {
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    .battery-pct {
+      opacity: 0.9;
+    }
+  }
+
   .menu-wrapper {
     position: relative;
   }

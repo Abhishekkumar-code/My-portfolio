@@ -73,9 +73,9 @@ Let's connect! 🚀 (Tip: run 'open contact' for one-click copy)
 
     open: {
       description: 'Open a portfolio window',
-      usage: 'open <github|skills|note|resume|contact|spotify>',
+      usage: 'open <home|github|skills|achievements|note|resume|contact|spotify|settings>',
       fn: (appName) => {
-        const valid = ['github', 'skills', 'note', 'resume', 'contact', 'spotify']
+        const valid = ['home', 'github', 'skills', 'achievements', 'note', 'resume', 'contact', 'spotify', 'settings']
         const target = (appName || '').toLowerCase().trim()
         if (!target) {
           return `Usage: open <${valid.join('|')}>`

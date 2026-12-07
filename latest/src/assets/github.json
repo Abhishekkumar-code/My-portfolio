@@ -6,16 +6,16 @@
     "title": "AI-Arena",
     "description": "AI Arena is a platform that provides a collection of AI tools and resources for developers and enthusiasts.",
     "tags": ["React", "Langchain" , "LangGraph" ,"Express.js", "MongoDB" ],
-    "repolink": "https://github.com/Abhishekkumar-code/eduai",
-    "demolink": "https://eduai-ru4n.onrender.com/"
+    "repolink": "https://github.com/Abhishekkumar-code/AI-Arena",
+    "demolink": "https://ai-arena-1-cef3.onrender.com/"
   },{
     "id": 1,
-    "image": "https://images.unsplash.com/photo-1740818576337-774016913c01?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YWklMjB0ZWFjaGVyfGVufDB8fDB8fHww",
-    "title": "EduSecureAi",
-    "description": "EdusecureAi for Providing a Offline learning to the students",
-    "tags": ["React", "Express.js","MongoDB", "CSS"],
-    "repolink": "https://github.com/Abhishekkumar-code/eduai",
-    "demolink": "https://eduai-ru4n.onrender.com/"
+    "image": "https://plus.unsplash.com/premium_photo-1683121696175-d05600fefb85?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "title": "RAG-Pipeline and multi-agent system",
+    "description": "A RAG pipeline and multi-agent system that utilizes Langchain, and OpenAI API. Email Agent , Web RAG Agent and PDF Agent are implemented to perform specific tasks.",
+    "tags": ["React", "Express.js","MongoDB", "Langchain", "OpenAI API", "Embedding Models"],
+    "repolink": "https://github.com/Abhishekkumar-code/pre",
+    "demolink": "https://rag-pipe-1-yxen.onrender.com"
   },
    
   {
@@ -26,7 +26,8 @@
     "tags": ["React","Express.js","MongoDB","Telegram Bot"],
     "repolink": "https://github.com/Abhishekkumar-code/Scansecure",
     "demolink": ""
-  },{
+  },
+  {
     "id": 1,
     "image": "https://plus.unsplash.com/premium_photo-1682310098267-b89c6601aab8?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZW1haWwlMjBzcGFtfGVufDB8fDB8fHww",
     "title": "Email Spam Classifier",
