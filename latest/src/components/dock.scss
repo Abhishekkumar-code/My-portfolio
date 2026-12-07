@@ -1,61 +1,127 @@
-.dock{
-    display: flex;
-    position: absolute;
-    bottom: 0.1rem;
-    left:50%;
-   transform: translateX(-50%);
-  background-color: rgb(63, 63, 63,0.395);
-  padding-inline: 0.70rem;
-  padding-block: 0.20rem;
-  border-radius: 0.75rem;
-  backdrop-filter: blur(5px);
+.dock {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(32, 32, 38, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  padding-inline: 0.65rem;
+  padding-block: 0.45rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 9000;
 
-
-  
-.icon{
-      padding: 0.15rem !important;
+  .icon {
+    position: relative;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem !important;
     display: flex;
     align-items: center;
     justify-content: center;
     aspect-ratio: 1 / 1;
     border-radius: 0.75rem;
-    width: 2.5rem;
-    margin: 0px 0.3rem;
-    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    width: 2.65rem;
+    margin: 0 0.28rem;
+    transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1), filter 0.2s ease;
 
-  
-}
-    .github,.cli{
-        background-color: black;
+    img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      pointer-events: none;
     }
 
-    .note{
-        background: linear-gradient(to bottom,rgb(255,179,87), rgb(255,153,28));
+    .dock-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(18, 18, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
-    .pdf{
-        background: linear-gradient(to bottom,rgb(255, 65, 78), rgb(255, 25, 40));
+
+    .active-dot {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
     }
-    .calender,.mail{
-        background: linear-gradient(to bottom,rgb(1, 57, 102), rgb(1, 88, 126));
+
+    &:hover .dock-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
-.spotify{
-    background:linear-gradient(to bottom,rgb(37, 251, 37),rgb(88, 246, 88)) ;
+  }
+
+  .github,
+  .cli {
+    background-color: #111115;
+  }
+
+  .note {
+    background: linear-gradient(to bottom, rgb(255, 179, 87), rgb(255, 153, 28));
+  }
+
+  .pdf {
+    background: linear-gradient(to bottom, rgb(255, 65, 78), rgb(255, 25, 40));
+  }
+
+  .skills {
+    background: linear-gradient(to bottom, #8b5cf6, #6d28d9);
+  }
+
+  .calender,
+  .mail {
+    background: linear-gradient(to bottom, rgb(1, 79, 138), rgb(1, 108, 156));
+  }
+
+  .spotify {
+    background: linear-gradient(to bottom, rgb(30, 215, 96), rgb(22, 163, 74));
+  }
+
+  .link {
+    background: linear-gradient(to bottom, #0a66c2, #004182);
+  }
+
+  .icon:hover {
+    transform: scale(1.22) translateY(-20%);
+  }
+
+  .icon:hover + .icon,
+  .icon:has(+ .icon:hover) {
+    transform: scale(1.1) translateY(-10%);
+  }
 }
-.link{
-    background: linear-gradient(to bottom,rgb(249, 21, 249),rgb(255, 65, 255));
+
+@media (max-width: 600px) {
+  .dock {
+    max-width: 96vw;
+    overflow-x: auto;
+    padding-inline: 0.4rem;
+
+    .icon {
+      width: 2.3rem;
+      margin: 0 0.18rem;
+      flex-shrink: 0;
+    }
+  }
 }
-
-.icon:hover{
-    transform: scale(1.20) translateY(-20%);
-}
-
-.icon:hover+.icon,.icon:has(+.icon:hover){
-
-    transform: scale(1.10) translateY(-10%);
-}
-
-
-
-
-}
-

@@ -1,0 +1,176 @@
+.contact-window {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #f3f4f6;
+
+  .contact-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+
+    .contact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 0.74rem;
+      font-weight: 600;
+
+      .pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4ade80;
+        box-shadow: 0 0 8px #4ade80;
+      }
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  }
+
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    .contact-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+
+      .contact-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .mail-icon {
+        background: rgba(59, 130, 246, 0.18);
+        color: #60a5fa;
+      }
+
+      .phone-icon {
+        background: rgba(167, 139, 250, 0.18);
+        color: #c4b5fd;
+      }
+
+      .location-icon {
+        background: rgba(244, 114, 182, 0.18);
+        color: #f472b6;
+      }
+
+      .contact-label {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      .contact-value {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #ffffff;
+        word-break: break-all;
+      }
+    }
+
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+
+      .icon-btn,
+      .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border-radius: 7px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+        font-size: 0.78rem;
+        padding: 0.4rem 0.65rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+          background: rgba(167, 139, 250, 0.2);
+          border-color: rgba(167, 139, 250, 0.45);
+        }
+      }
+    }
+  }
+
+  .contact-socials {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.2rem;
+
+    .social-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      &.linkedin {
+        background: rgba(10, 102, 194, 0.28);
+        &:hover {
+          background: rgba(10, 102, 194, 0.45);
+        }
+      }
+
+      &.github {
+        background: rgba(255, 255, 255, 0.08);
+        &:hover {
+          background: rgba(255, 255, 255, 0.16);
+        }
+      }
+    }
+  }
+}
