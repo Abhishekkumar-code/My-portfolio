@@ -78,7 +78,7 @@
       }
 
       &.active {
-        background: #2563eb;
+        background: color-mix(in srgb, var(--accent-color, #3b82f6) 80%, #111827);
         color: #ffffff;
       }
     }

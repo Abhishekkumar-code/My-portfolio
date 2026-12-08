@@ -102,8 +102,30 @@ nav {
 
 @media (max-width: 600px) {
   nav {
+    padding-inline: 0.5rem;
+    padding-block: 0.38rem;
+    font-size: 0.74rem;
+    white-space: nowrap;
+
+    .left,
+    .right {
+      gap: 0.45rem;
+    }
+
+    .nav-btn,
+    .nav-icon-btn {
+      font-size: 0.74rem;
+      padding: 0.15rem 0.3rem;
+    }
+
     .menu-wrapper {
       display: none;
+    }
+
+    .nav-brand p {
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Rnd } from 'react-rnd'
 import { VscChromeMinimize, VscChromeMaximize, VscChromeRestore, VscClose } from 'react-icons/vsc'
 import "./window.scss"
@@ -18,28 +18,49 @@ const Windowmac = ({
   onMinimize
 }) => {
   const [isMaximized, setIsMaximized] = useState(false)
+  const [viewport, setViewport] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 1200,
+    h: typeof window !== 'undefined' ? window.innerHeight : 800
+  }))
+
+  useEffect(() => {
+    const handleResize = () => {
+      setViewport({ w: window.innerWidth, h: window.innerHeight })
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   if (minimized) return null
 
-  const defaultW = typeof width === 'string' && width.includes('rem') ? 360 : Math.min(window.innerWidth * 0.72, 920)
-  const defaultH = typeof height === 'string' && height.includes('rem') ? 460 : Math.min(window.innerHeight * 0.76, 620)
-  const defaultX = Math.max(20, Math.round((window.innerWidth - defaultW) / 2))
-  const defaultY = Math.max(48, Math.round((window.innerHeight - defaultH) / 2) - 10)
+  const isMobile = viewport.w <= 640
 
-  const rndProps = isMaximized
-    ? {
-        size: { width: window.innerWidth - 16, height: window.innerHeight - 108 },
-        position: { x: 8, y: 42 },
-        disableDragging: true,
-        enableResizing: false
-      }
-    : {
-        default: { width: defaultW, height: defaultH, x: defaultX, y: defaultY },
-        minWidth: 300,
-        minHeight: 240,
-        bounds: "parent",
-        dragHandleClassName: "window-drag-handle"
-      }
+  // Compute safe initial dimensions clamped to the current viewport
+  const rawW = typeof width === 'string' && width.includes('rem') ? 480 : Math.min(viewport.w * 0.72, 920)
+  const rawH = typeof height === 'string' && height.includes('rem') ? 500 : Math.min(viewport.h * 0.76, 620)
+  const safeW = isMobile ? viewport.w - 16 : Math.min(rawW, viewport.w - 32)
+  const safeH = isMobile ? viewport.h - 116 : Math.min(rawH, viewport.h - 110)
+  const safeX = isMobile ? 8 : Math.max(16, Math.round((viewport.w - safeW) / 2))
+  const safeY = isMobile ? 44 : Math.max(46, Math.round((viewport.h - safeH) / 2) - 8)
+
+  const rndProps =
+    isMaximized || isMobile
+      ? {
+          size: {
+            width: isMobile ? viewport.w - 16 : viewport.w - 16,
+            height: isMobile ? viewport.h - 116 : viewport.h - 108
+          },
+          position: { x: 8, y: isMobile ? 44 : 42 },
+          disableDragging: isMaximized || isMobile,
+          enableResizing: !isMaximized && !isMobile
+        }
+      : {
+          default: { width: safeW, height: safeH, x: safeX, y: safeY },
+          minWidth: Math.min(320, viewport.w - 24),
+          minHeight: 240,
+          bounds: "parent",
+          dragHandleClassName: "window-drag-handle"
+        }
 
   return (
     <Rnd
@@ -74,18 +95,20 @@ const Windowmac = ({
             >
               <VscChromeMinimize className="dot-icon" />
             </button>
-            <button
-              type="button"
-              aria-label={isMaximized ? "Restore window" : "Maximize window"}
-              title={isMaximized ? "Restore" : "Maximize"}
-              onClick={(e) => {
-                e.stopPropagation()
-                setIsMaximized(prev => !prev)
-              }}
-              className="dot green"
-            >
-              {isMaximized ? <VscChromeRestore className="dot-icon" /> : <VscChromeMaximize className="dot-icon" />}
-            </button>
+            {!isMobile && (
+              <button
+                type="button"
+                aria-label={isMaximized ? "Restore window" : "Maximize window"}
+                title={isMaximized ? "Restore" : "Maximize"}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setIsMaximized(prev => !prev)
+                }}
+                className="dot green"
+              >
+                {isMaximized ? <VscChromeRestore className="dot-icon" /> : <VscChromeMaximize className="dot-icon" />}
+              </button>
+            )}
           </div>
 
           <div className="title">

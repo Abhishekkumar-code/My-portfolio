@@ -30,7 +30,7 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #a78bfa;
+      color: var(--accent-color, #a78bfa);
       margin-bottom: 0.75rem;
     }
   }
@@ -53,8 +53,8 @@
 
     &:hover {
       transform: translateY(-2px);
-      background: rgba(167, 139, 250, 0.1);
-      border-color: rgba(167, 139, 250, 0.35);
+      background: color-mix(in srgb, var(--accent-color, #a78bfa) 14%, transparent);
+      border-color: color-mix(in srgb, var(--accent-color, #a78bfa) 45%, transparent);
     }
 
     .skill-icon {

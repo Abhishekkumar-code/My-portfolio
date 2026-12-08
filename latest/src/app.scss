@@ -71,10 +71,10 @@ nav {
       border-radius: 50%;
       background: conic-gradient(
         from 0deg,
-        #a78bfa,
+        var(--accent-color, #a78bfa),
         #60a5fa,
         #f472b6,
-        #a78bfa
+        var(--accent-color, #a78bfa)
       );
       animation: profileSpin 4s linear infinite;
       z-index: 0;
@@ -168,8 +168,8 @@ nav {
       background-clip: text;
 
       filter:
-        drop-shadow(0 0 20px rgba(167, 139, 250, 0.7))
-        drop-shadow(0 0 8px rgba(167, 139, 250, 0.4))
+        drop-shadow(0 0 20px color-mix(in srgb, var(--accent-color, #a78bfa) 70%, transparent))
+        drop-shadow(0 0 8px color-mix(in srgb, var(--accent-color, #a78bfa) 40%, transparent))
         drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
 
       animation: glossyShine 4s ease-in-out infinite;
@@ -238,11 +238,6 @@ nav {
       &::before, &::after { display: none; }
     }
   }
-
-  .window {
-    width: 75vw;
-    height: 65vh;
-  }
 }
 
 // ── Mobile ──
@@ -270,13 +265,5 @@ nav {
         &::before, &::after { display: none; }
       }
     }
-  }
-
-  .window {
-    width: 92vw !important;
-    height: 70vh !important;
-    left: 60% !important;
-    top: 50% !important;
-    transform: translate(-50%, -50%) !important;
   }
 }

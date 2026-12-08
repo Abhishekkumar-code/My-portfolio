@@ -50,7 +50,7 @@
         }
 
         &.active {
-          background: rgba(167, 139, 250, 0.25);
+          background: color-mix(in srgb, var(--accent-color, #a78bfa) 28%, transparent);
           color: #ffffff;
         }
       }
@@ -177,7 +177,7 @@
 
       .cert-org {
         font-size: 0.76rem;
-        color: #c4b5fd;
+        color: var(--accent-color, #c4b5fd);
         font-weight: 500;
       }
 

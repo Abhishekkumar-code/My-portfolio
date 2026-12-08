@@ -11,7 +11,7 @@ const Gitcard = ({ data = { id: 1, image: "", title: "", description: "", tags: 
       <h1>{data.title}</h1>
       <p className='description'>{data.description}</p>
       <div className="tags">
-        {data.tags.map((tag, idx) => (
+        {data.tags.filter(Boolean).map((tag, idx) => (
           <p key={`${data.id}-${tag}-${idx}`} className='tag'>{tag}</p>
         ))}
       </div>

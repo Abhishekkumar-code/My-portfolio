@@ -11,8 +11,12 @@
     gap: 1.15rem;
     padding: 1rem;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(59, 130, 246, 0.08));
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent-color, #a78bfa) 18%, transparent),
+      rgba(59, 130, 246, 0.08)
+    );
+    border: 1px solid color-mix(in srgb, var(--accent-color, #a78bfa) 30%, rgba(255, 255, 255, 0.1));
 
     img {
       width: 74px;
@@ -33,7 +37,7 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        color: #c4b5fd;
+        color: var(--accent-color, #c4b5fd);
       }
 
       h2 {
@@ -89,7 +93,7 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #a78bfa;
+      color: var(--accent-color, #a78bfa);
       margin-bottom: 0.75rem;
     }
 
@@ -114,8 +118,8 @@
 
       &:hover {
         transform: translateY(-2px);
-        background: rgba(167, 139, 250, 0.14);
-        border-color: rgba(167, 139, 250, 0.45);
+        background: color-mix(in srgb, var(--accent-color, #a78bfa) 16%, transparent);
+        border-color: color-mix(in srgb, var(--accent-color, #a78bfa) 55%, transparent);
       }
 
       .quick-icon {
